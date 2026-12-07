@@ -298,6 +298,8 @@ nav a[aria-current=page]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3p
 .picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
 .picks .pick{padding:0;border-bottom:0}
 @media(max-width:700px){.picks{grid-template-columns:minmax(0,1fr)}}
+.spot .pc{position:absolute;right:6px;top:6px;z-index:1;font-size:10px;line-height:1.3;padding:2px 6px;border-radius:3px;background:rgba(6,10,14,.55);color:#fff;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.tile .tc{display:block;font-size:9px}}
 </style>
 </head>
 <body>
@@ -405,11 +407,6 @@ nav a[aria-current=page]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3p
 </div>
 
 <main id="places"></main>
-
-<footer class="band"><div class="wrap">
-  <p>写真はすべて Wikimedia Commons より（敬称略）。</p>
-  <ul id="credits"></ul>
-</div></footer>
 
 <script>
 {
@@ -555,7 +552,7 @@ document.getElementById('places').innerHTML=P.map((p,i)=>{const r=row(p.name),sp
  <p class="lead">1日で回れる範囲から${sp[2].length}か所。地図の番号と下の写真の番号は同じ。</p>
  <div class="mapwrap"><figure class="map"><img src="img/maps/${p.id}.jpg" alt="${sp[0]}の地図。番号は下の一覧と同じ" loading="lazy"></figure><figure class="ken"><img src="img/maps/${p.id}-ken.jpg" alt="${p.pref}の中での位置" loading="lazy"><figcaption><b>県のこのあたり</b>赤い枠が大きい地図の範囲</figcaption></figure></div>
  <p class="mapnote">位置はおおよそ。地図：国土地理院（地理院タイル）を加工</p>
- <ol class="spot">${sp[2].map((s,j)=>{const q=SP[p.id][j];return `<li><img src="img/spots/${q[0]}" alt="${s[0]}" loading="lazy"><div class="sb"><b>${s[0]}</b><p>${s[1]}</p><span class="far">${s[2]}</span><a class="ext" href="${LK[p.id][j][0]}" target="_blank" rel="noopener">くわしく見る（${LK[p.id][j][1]}）</a></div></li>`}).join('')}</ol>
+ <ol class="spot">${sp[2].map((s,j)=>{const q=SP[p.id][j];return `<li><img src="img/spots/${q[0]}" alt="${s[0]}" loading="lazy"><span class="pc">写真：${q[1]}（${q[2]}）</span><div class="sb"><b>${s[0]}</b><p>${s[1]}</p><span class="far">${s[2]}</span><a class="ext" href="${LK[p.id][j][0]}" target="_blank" rel="noopener">くわしく見る（${LK[p.id][j][1]}）</a></div></li>`}).join('')}</ol>
  ${sp[3]?`<p class="note">${sp[3]}</p>`:''}
 </div></section>
 <section class="band stay"><div class="wrap">
@@ -580,7 +577,6 @@ const ORD=['kinosaki','kanagawa','kyoto','arima','dogo'];
 document.getElementById('cwtable').innerHTML=ORD.map(id=>{const p=P.find(x=>x.id===id),c=CW[id];return `<a class="cwcard" href="#${id}"><b class="cwn">${p.name}</b>${dots(c[0],'平日')}${dots(c[1],'土日')}<small>${c[3]}</small></a>`}).join('');
 document.getElementById('cwsrc').innerHTML=CWSRC.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join('、');
 document.getElementById('bgbars').innerHTML=Object.entries(BG).map(([id,b])=>{const p=P.find(x=>x.id===id);const tr=b[0],ex=3,st=b[1];return `<a class="bgrow" href="#${id}"><span class="bgn">${p.name}<small>${b[3]}</small></span><span class="bgt"><i class="t" style="width:${tr/30*100}%"><em>${tr}万</em></i><i class="e" style="width:${ex/30*100}%"></i><i class="s" style="width:${st/30*100}%"><em>${st}万</em></i></span><span class="bgv">1人 約${yen(b[2])}円<small>1泊の宿代まで</small></span></a>`}).join('');
-document.getElementById('credits').innerHTML=CR.map(c=>`<li>${c[1]}：${c[2]}（${c[3]}）<a href="https://commons.wikimedia.org/wiki/File:${encodeURI(c[4])}">出典</a></li>`).join('')+P.map(p=>SP[p.id].map((q,j)=>`<li>${S[p.id][2][j][0]}：${q[1]}（${q[2]}）<a href="https://commons.wikimedia.org/wiki/File:${encodeURI(q[3].replace(/ /g,'_'))}">出典</a></li>`).join('')).join('');
 }
 
 // motion: reveal once as items come into view
