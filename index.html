@@ -294,6 +294,10 @@ nav a[aria-current=page]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3p
 .tile .tl small{font-size:13px;opacity:.85}
 .tile .tc{position:absolute;right:8px;bottom:6px;z-index:1;font-size:10px;opacity:.7}
 @media(max-width:600px){.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:200px repeat(2,120px)}.tile.big{grid-row:auto;grid-column:1/-1}.tile .tc{display:none}}
+.verdict .grid{grid-template-columns:minmax(0,1fr)}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.picks .pick{padding:0;border-bottom:0}
+@media(max-width:700px){.picks{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -309,20 +313,9 @@ nav a[aria-current=page]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3p
 </div></header>
 
 <section class="band verdict" id="ketsuron"><div class="wrap grid">
-  <div>
+  <div class="picks">
     <div class="pick main"><b>本命</b><strong>城崎温泉</strong><p>山と川に囲まれた小さな温泉街。浴衣で外湯をめぐるだけで1日が埋まり、予定を組まなくても困らない。移動は片道約5時間と長い。</p></div>
     <div class="pick"><b>対抗</b><strong>神奈川</strong><p>鎌倉・江の島。花粉は候補の中でいちばん少ない予想（関東は例年の50〜70%）。<span class="ume">花粉を一番に考えるなら、こちらが逆転する。</span></p></div>
-  </div>
-  <div class="cond">
-    <h3>家族で決まったこと</h3>
-    <dl>
-      <dt>メンバー</dt><dd>母、れな、やすこ、琉輝の4人</dd>
-      <dt>出発</dt><dd>山口県 下関</dd>
-      <dt>日程</dt><dd>1泊2日（2027年3月上旬）</dd>
-      <dt>進め方</dt><dd>細かい予定は組まない</dd>
-      <dt>好み</dt><dd>みんな自然がある場所が好き</dd>
-      <dt>除外</dt><dd>九州（何度も行っているため）</dd>
-    </dl>
   </div>
 </div></section>
 
