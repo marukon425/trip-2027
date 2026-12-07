@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家族旅行の行き先</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: 家族で行き先を決めるための、静かで写真が主役の旅のしおり
+   IDEA 温泉地のパンフレット。1候補＝見開き1ページ、地名は明朝の縦組（旅行・ホテル・観光は上品39%／やさしい・ナチュラル31%、トーンは明るい49%・柔らかい34%・深い25%）
+   PICTURE 各地の実写真を大きく。表紙は城崎の柳並木の夜景、コピーは画像解析で暗く平らな左上へ縦組
+   COLOUR 白地、墨 #1b2228、藍 #1f3d5c を面で、浅葱 #4f93a3、3月の紅梅 #c2456b を「本命」と注意の印だけに
+   TYPE Zen Old Mincho（地名・見出し）+ Zen Kaku Gothic New（本文）
+   LAYOUT PC: 写真を全幅、地名の縦組を写真の横の白い柱に。スマホ: 写真→地名（横組）→項目の順に積む */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10171e);--ink:light-dark(#1b2228,#e8ecef);--sub:light-dark(#55616b,#a9b4bc);--line:light-dark(#dfe4e8,#2a3640);--ai:light-dark(#1f3d5c,#9cc0e0);--aiband:light-dark(#1f3d5c,#16283a);--asagi:light-dark(#4f93a3,#6fb3c2);--ume:light-dark(#c2456b,#ec7d9e);--wash:light-dark(#f1f5f7,#16212b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip;line-break:strict;font-feature-settings:"palt" 0}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;line-height:1.3;letter-spacing:.04em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px)}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{color:var(--sub);margin-top:10px;max-width:40em}
+.nw{white-space:nowrap}
+.ume{color:var(--ume)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .row{display:flex;gap:4px 18px;overflow-x:auto;padding:0 max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;color:var(--sub);text-decoration:none;font-size:14px;line-height:48px;min-height:44px}
+nav a:hover,nav a:focus-visible{color:var(--ai)}
+a:focus-visible{outline:2px solid var(--asagi);outline-offset:3px}
+/* 表紙 */
+
+
+
+
+
+
+
+/* 結論 */
+.verdict{background:var(--aiband);color:#fff}
+.verdict .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.pick:first-child{padding-top:0}
+.pick b{font-family:"Zen Old Mincho",serif;font-size:15px;font-weight:500;color:#cfe0ee}
+.pick strong{font-family:"Zen Old Mincho",serif;font-size:clamp(30px,4.2vw,46px);font-weight:700;letter-spacing:.06em;line-height:1.2}
+.pick p{grid-column:2;color:#dbe6ee;font-size:15px}
+.pick.main strong{color:#fff}
+.pick.main b{color:#f6a9bf}
+.cond{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:20px 22px}
+.cond h3{font-size:18px;margin-bottom:10px}
+.cond dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0;font-size:15px}
+.cond dt{color:#b9cddc}
+.cond dd{margin:0}
+/* 判断の軸 */
+.axes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:28px}
+.axis h3{font-size:20px;display:flex;gap:10px;align-items:baseline}
+.axis h3 span{font-family:"Zen Kaku Gothic New",sans-serif;font-size:14px;color:var(--asagi);font-weight:700}
+.axis p{margin-top:8px;color:var(--sub);font-size:15px}
+.pollen{margin-top:clamp(32px,4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--wash);border-radius:8px;padding:clamp(20px,3vw,36px)}
+.pollen h3{font-size:22px}
+.pollen .src{font-size:13px;color:var(--sub);margin-top:10px}
+.pbar{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 14px;align-items:center;margin:10px 0}
+.pbar .track{position:relative;height:34px;background:linear-gradient(90deg,var(--line) 0 1px,transparent 1px) 0 0/25% 100%}
+.pbar .rng{position:absolute;top:6px;bottom:6px;border-radius:3px}
+.pbar .rng span{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font-size:14px;white-space:nowrap;font-weight:700}
+.pbar .base{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.scale{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;font-size:13px;color:var(--sub)}
+.scale div{position:relative;height:1.6em}.scale div span{position:absolute;transform:translateX(-50%);white-space:nowrap}.scale div span:first-child{transform:none}.scale div span:last-child{transform:translateX(-100%)}
+/* 移動時間 */
+.bars{margin-top:28px;display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 5.5em;gap:14px;align-items:center}
+.bar .name{font-size:15px;line-height:1.4}
+.bar .t{height:26px;background:var(--wash);border-radius:3px;position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--asagi);border-radius:3px}
+.bar .t i.r{background:repeating-linear-gradient(90deg,var(--asagi) 0 6px,transparent 6px 10px)}
+.bar.hi .t i{background:var(--ai)}
+.bar .v{font-weight:700;white-space:nowrap;text-align:right}
+.ticks{display:grid;grid-template-columns:9em minmax(0,1fr) 5.5em;gap:14px;font-size:13px;color:var(--sub)}
+.ticks div{display:flex;justify-content:space-between}
+.note{margin-top:14px;font-size:14px;color:var(--sub)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-family:"Zen Old Mincho",serif;font-size:16px;border-bottom:2px solid var(--ink)}
+tbody th{font-weight:500;color:var(--sub);white-space:nowrap}
+tfoot td,tfoot th{font-weight:700;border-bottom:0}
+.cmp{margin-top:clamp(32px,4vw,52px)}
+.cmp h3{font-size:22px;margin-bottom:12px}
+.hint{margin-top:12px;padding-left:14px;border-left:3px solid var(--ume)}
+/* 候補ページ */
+.place{border-top:1px solid var(--line)}
+.place .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,3vw,40px)}
+.place .photos{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:10px}
+.place .photos figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:var(--wash)}
+.place .photos img{width:100%;height:100%;object-fit:cover}
+.place .photos .m{aspect-ratio:3/2}
+.place .photos .s{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px}
+.place figcaption{font-size:13px;color:var(--sub);line-height:1.5;padding-top:4px}
+.place .s figure{aspect-ratio:auto}
+.name-col{writing-mode:vertical-rl;display:flex;flex-direction:column;gap:14px;padding-top:4px}
+.name-col h2{font-size:clamp(34px,4vw,50px);letter-spacing:.2em;font-weight:700}
+.name-col .pref{font-family:"Zen Old Mincho",serif;font-size:16px;letter-spacing:.2em;color:var(--sub)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+.tag{font-size:14px;padding:3px 12px;border-radius:999px;border:1px solid var(--line);color:var(--sub);line-height:1.7}
+.tag.rank{background:var(--ai);border-color:var(--ai);color:light-dark(#fff,#0f1820);font-weight:700}
+.tag.rank.one{background:var(--ume);border-color:var(--ume)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,56px);margin-top:18px}
+.fact{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fact dt{font-family:"Zen Old Mincho",serif;font-weight:700;color:var(--ai)}
+.fact dd{margin:0}
+.fact.warn dt{color:var(--ume)}
+.fact.big dd .h{font-size:22px;font-weight:700;white-space:nowrap}
+.fact dd small{display:block;color:var(--sub);font-size:14px;line-height:1.7}
+.add{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.extra{margin-top:16px;font-size:15px;color:var(--sub)}
+/* 比較表 */
+.mk{font-size:18px;font-weight:700;margin-right:4px}
+.mk.g{color:var(--asagi)}.mk.b{color:var(--ume)}
+td.best{background:color-mix(in srgb,var(--asagi) 12%,transparent)}
+/* 決め方 */
+.how{background:var(--aiband);color:#fff}
+.how .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:28px}
+.how .item{border-top:2px solid rgba(255,255,255,.5);padding-top:16px}
+.how .item p{color:#d6e2eb;font-size:15px}
+.how .item strong{display:block;font-family:"Zen Old Mincho",serif;font-size:clamp(26px,3vw,34px);margin:6px 0 8px;letter-spacing:.06em}
+.how .item.main{border-top-color:#f6a9bf}
+.how h2{color:#fff}
+footer{font-size:13px;color:var(--sub)}
+footer ul{margin:10px 0 0;padding-left:1.2em;line-height:1.8}
+footer a{color:inherit}
+@media(max-width:900px){.axes{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.verdict .grid,.pollen,.how .list{grid-template-columns:minmax(0,1fr)}
+.place .top{grid-template-columns:minmax(0,1fr)}
+.name-col{writing-mode:horizontal-tb;order:-1;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 14px;padding:0}
+.name-col h2{letter-spacing:.08em}
+.name-col .pref{letter-spacing:.06em}
+}
+@media(max-width:600px){
+.axes{grid-template-columns:minmax(0,1fr)}
+.place .photos{grid-template-columns:minmax(0,1fr)}
+.place .photos .s{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+.place .photos .s figure:first-child{aspect-ratio:16/9}
+.bar,.ticks{grid-template-columns:6.6em minmax(0,1fr) 4.6em;gap:8px}
+.bar .name{font-size:14px}
+.fact{grid-template-columns:minmax(0,1fr);gap:2px}
+table{font-size:13px}th,td{padding:8px 6px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack th,.stack td{border:0;padding:3px 0}.stack td{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);color:var(--sub)}
+.stack tbody th{font-family:"Zen Old Mincho",serif;font-size:18px;color:var(--ink)}
+
+}
+.view{display:none}
+.view.on{display:block}
+nav a[aria-current=page]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--ume)}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:24px}
+.card{display:grid;grid-template-rows:auto auto auto 1fr;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg)}
+.card:hover{border-color:var(--asagi)}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card .cn{font-family:"Zen Old Mincho",serif;font-weight:700;font-size:20px;padding:10px 12px 0}
+.card .ct{font-size:13px;color:var(--sub);padding:0 12px}
+.card .cm{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;padding:8px 12px 12px;font-size:13px;color:var(--sub)}
+.card .cm i{font-style:normal;display:flex;justify-content:space-between}
+.card .cm em{font-style:normal;font-weight:700}
+.card .cm i.g em{color:var(--asagi)}.card .cm i.b em{color:var(--ume)}
+.score{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:24px}
+.sc{background:var(--bg);padding:12px 14px;display:grid;gap:2px;align-content:start}
+.sc span{font-size:13px;color:var(--sub)}
+.sc b{font-size:26px;line-height:1.2}
+.sc.t b{font-size:20px;white-space:nowrap}
+.sc small{font-size:13px;color:var(--sub);line-height:1.5}
+.spots{background:var(--wash)}
+.spot{list-style:none;counter-reset:s;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mapwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:12px;margin:24px 0 0;align-items:start}
+.mapwrap figure{margin:0;background:var(--bg);border-radius:6px;overflow:hidden}
+.mapwrap img{display:block;width:100%;height:auto}
+.ken figcaption{padding:10px 12px 12px;font-size:13px;color:var(--sub);display:grid;gap:2px}
+.ken figcaption b{font-size:15px;color:var(--ink)}
+.mapnote{font-size:12px;color:var(--sub);margin-top:6px}
+.spot li{counter-increment:s;background:var(--bg);border-radius:6px;overflow:hidden;position:relative;display:grid;grid-template-rows:auto 1fr}
+.spot li>img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.spot .sb{padding:14px 18px 16px;display:grid;gap:4px;align-content:start}
+.spot li::before{content:counter(s);position:absolute;left:12px;top:12px;box-shadow:0 0 0 3px #fff;width:30px;height:30px;border-radius:50%;background:var(--ai);color:light-dark(#fff,#0f1820);font-weight:700;display:grid;place-items:center;font-size:15px}
+.spot b{font-size:17px}
+.spot p{font-size:15px;color:var(--sub)}
+.spot .far{font-size:14px;font-weight:700;color:var(--ai)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px}
+.pn a{color:var(--ai);font-weight:700;text-decoration:none;padding:10px 0;min-height:44px}
+.todo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:28px}
+.todo h3{font-size:22px;margin-bottom:12px}
+.todo ol{margin:0;padding-left:1.4em;display:grid;gap:14px}
+.todo ol li b{display:block;font-size:18px}
+.todo ol li span{color:var(--sub);font-size:15px}
+.todo .must{background:var(--wash);border-radius:8px;padding:24px;border-left:4px solid var(--ume)}
+.todo dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}
+.todo dt{color:var(--sub)}.todo dd{margin:0}
+.todo ul{margin:0;padding-left:1.2em;color:var(--sub)}
+@media(max-width:900px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.score{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.spot,.todo,.mapwrap{grid-template-columns:minmax(0,1fr)}.ken{display:grid!important;grid-template-columns:120px minmax(0,1fr);align-items:center}.score{grid-template-columns:repeat(2,minmax(0,1fr))}.sc.t{grid-column:1/-1}}@media (prefers-reduced-motion:no-preference){.cover .tile:hover img{transform:scale(1.04)}@keyframes drift{from{transform:scale(1.06)}to{transform:scale(1)}}}
+/* motion: only when the user allows it; content stays visible without JS */
+@media (prefers-reduced-motion:no-preference){
+.m .view.on{animation:vin .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.m .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.m .rv.in{opacity:1;transform:none}
+.m .bars .t i{transform:scaleX(0);transform-origin:left center;transition:transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.m .bars.in .t i{transform:none}
+.m .bars .v{opacity:0;transition:opacity .4s ease;transition-delay:calc(var(--d,0ms) + .7s)}
+.m .bars.in .v{opacity:1}
+.m .pbar .rng{transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1) .2s}
+.m .pbar .rng span{opacity:0;transition:opacity .4s ease 1s}
+.m .pollen.in .rng{transform:none}.m .pollen.in .rng span{opacity:1}
+.m .sc .mk{display:inline-block;transform:scale(.4);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s ease;transition-delay:calc(var(--d,0ms) + .25s)}
+.m .sc.in .mk{transform:none;opacity:1}
+.m .map img{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.6,0,.2,1)}
+.m .map.in img{clip-path:inset(0)}
+.m .ken{opacity:0;transform:translateX(12px);transition:opacity .6s ease .9s,transform .6s ease .9s}
+.m .mapwrap.in .ken{opacity:1;transform:none}
+.spot li>img{transition:transform .5s ease}.spot li:hover>img{transform:scale(1.04)}
+.m .card.rv.in:hover{transform:translateY(-3px);transition-delay:0ms}
+}
+
+#konzatsu .cwtable{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}
+.cwcard{display:grid;gap:8px;align-content:start;background:var(--wash);border-radius:6px;padding:16px;color:inherit;text-decoration:none}
+.cwcard small{font-size:13px;color:var(--sub)}
+.cwn{font-family:var(--serif,inherit);font-size:19px}
+.cwrow{display:grid;grid-template-columns:2.6em auto 1fr;gap:8px;align-items:center}
+.cwl{font-size:13px;color:var(--sub)}
+.dots{display:inline-flex;gap:4px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ume)}
+.cwv{font-size:14px;white-space:nowrap}
+.cwbox{display:grid;gap:10px;margin-top:20px;max-width:420px;background:var(--wash);border-radius:6px;padding:16px 18px}
+.cwbox .dots i{width:20px;height:20px}
+.cwwhy{margin-top:14px;max-width:40em}
+.tip{margin-top:8px;font-weight:700;color:var(--ai)}
+.tip::before{content:'コツ　';color:var(--sub);font-weight:400}
+.h2b{margin-top:clamp(40px,5vw,64px)}
+.em{color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--asagi) 35%,transparent) 0)}
+.inns{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.inn{background:var(--wash);border-radius:6px;padding:18px;display:grid;gap:8px;align-content:start;border-top:4px solid var(--asagi)}
+.inn.over{border-top-color:var(--line)}
+.ih{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ih b{font-size:17px}
+.badge{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap;background:var(--ai);color:light-dark(#fff,#0f1820)}
+.over .badge{background:transparent;color:var(--ume);box-shadow:inset 0 0 0 1px var(--ume)}
+.inn p{font-size:15px;color:var(--sub)}
+.ip{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pp{font-size:20px;font-weight:700}
+.ip small,.dif{font-size:13px;color:var(--sub)}
+.dif{color:var(--ume)}
+.ext{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:14px;font-weight:700;color:var(--ai);text-decoration:none;min-height:32px}
+.ext::after{content:'↗';font-weight:400}
+.ext:hover{text-decoration:underline}
+.bgbars{display:grid;gap:14px;margin-top:28px}
+.bgrow{display:grid;grid-template-columns:11em minmax(0,1fr) 9em;gap:14px;align-items:center;color:inherit;text-decoration:none}
+.bgn{display:grid;font-weight:700}.bgn small{font-weight:400;font-size:12px;color:var(--sub)}
+.bgt{display:flex;height:34px;border-radius:3px;overflow:hidden;background:var(--bg)}
+.bgt i{position:relative;display:block;height:100%}
+.bgt i em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;color:#fff}
+.bgt .t,.lg.t{background:var(--sub)}
+.bgt .e,.lg.e{background:var(--line)}
+.bgt .s,.lg.s{background:var(--asagi)}
+.bgv{display:grid;font-weight:700;text-align:right}.bgv small{font-weight:400;font-size:12px;color:var(--sub)}
+.bglegend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13px;color:var(--sub)}
+.lg{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media(max-width:900px){#konzatsu .cwtable{grid-template-columns:repeat(2,minmax(0,1fr))}.inns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#konzatsu .cwtable,.inns{grid-template-columns:minmax(0,1fr)}.bgrow{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.bgt{grid-column:1/-1;grid-row:2}.bgn small{display:none}}
+@media (prefers-reduced-motion:no-preference){
+.m .bgbars .bgt i{transform:scaleX(0);transform-origin:left center;transition:transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.m .bgbars .bgt .e{transition-delay:calc(var(--d,0ms) + .25s)}.m .bgbars .bgt .s{transition-delay:calc(var(--d,0ms) + .5s)}
+.m .bgbars.in .bgt i{transform:none}
+.m .dots i.on{transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.m .in .dots i.on{transform:none}
+.m .in .dots i:nth-child(2){transition-delay:.08s}.m .in .dots i:nth-child(3){transition-delay:.16s}.m .in .dots i:nth-child(4){transition-delay:.24s}.m .in .dots i:nth-child(5){transition-delay:.32s}
+}
+.cover{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(24px,3vw,40px)}
+.cover .copy{display:grid;gap:8px;margin-bottom:clamp(18px,2.4vw,28px)}
+.cover h1{font-size:clamp(30px,4.4vw,48px);font-weight:700;letter-spacing:.04em;line-height:1.3}
+.cover .sub{color:var(--sub);font-size:clamp(15px,1.6vw,18px)}
+.mosaic{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,clamp(150px,20vw,250px));gap:8px}
+.tile{position:relative;overflow:hidden;border-radius:6px;color:#fff;text-decoration:none;background:#0b1015}
+.tile.big{grid-row:1/3}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.tile::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,rgba(6,10,14,.7))}
+.tile .tl{position:absolute;left:14px;bottom:12px;z-index:1;display:grid}
+.tile .tl b{font-size:clamp(17px,1.8vw,22px)}.tile.big .tl b{font-size:clamp(22px,2.6vw,32px)}
+.tile .tl small{font-size:13px;opacity:.85}
+.tile .tc{position:absolute;right:8px;bottom:6px;z-index:1;font-size:10px;opacity:.7}
+@media(max-width:600px){.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:200px repeat(2,120px)}.tile.big{grid-row:auto;grid-column:1/-1}.tile .tc{display:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="ページの切り替え"><div class="row" id="tabs">
+  <a href="#home" data-v="home">比較</a><a href="#kinosaki" data-v="kinosaki">城崎温泉</a><a href="#kanagawa" data-v="kanagawa">神奈川</a><a href="#kyoto" data-v="kyoto">京都</a><a href="#arima" data-v="arima">有馬温泉</a><a href="#dogo" data-v="dogo">道後温泉</a><a href="#kimeru" data-v="kimeru">決めること</a>
+</div></nav>
+
+<div class="view" data-view="home">
+<header class="cover" id="top"><div class="wrap">
+  <div class="copy"><h1>家族旅行の行き先</h1><p class="sub">2027年3月上旬・1泊2日・4人。5つの候補を比べて決める</p></div>
+  <div class="mosaic"><a class="tile big" href="#kinosaki"><img src="img/kinosaki.jpg" alt="夜の城崎温泉。大谿川沿いの柳並木と旅館の灯り"><span class="tl"><b>城崎温泉</b><small>兵庫</small></span><span class="tc">663highland, CC BY 2.5</span></a><a class="tile" href="#kanagawa"><img src="img/enoshima.jpg" alt="片瀬西浜から見る江の島"><span class="tl"><b>神奈川</b><small>鎌倉・江の島</small></span><span class="tc">Syced, CC0</span></a><a class="tile" href="#kyoto"><img src="img/arashiyama.jpg" alt="渡月橋と嵐山"><span class="tl"><b>京都</b><small>嵐山</small></span><span class="tc">Rakuten0708, CC BY-SA 4.0</span></a><a class="tile" href="#arima"><img src="img/arima-town.jpg" alt="有馬川沿いの温泉街"><span class="tl"><b>有馬温泉</b><small>兵庫</small></span><span class="tc">Wpcpey, CC BY-SA 4.0</span></a><a class="tile" href="#dogo"><img src="img/dogo.jpg" alt="夜の道後温泉本館"><span class="tl"><b>道後温泉</b><small>愛媛</small></span><span class="tc">Japanexperterna.se, CC BY-SA 3.0</span></a></div>
+</div></header>
+
+<section class="band verdict" id="ketsuron"><div class="wrap grid">
+  <div>
+    <div class="pick main"><b>本命</b><strong>城崎温泉</strong><p>山と川に囲まれた小さな温泉街。浴衣で外湯をめぐるだけで1日が埋まり、予定を組まなくても困らない。移動は片道約5時間と長い。</p></div>
+    <div class="pick"><b>対抗</b><strong>神奈川</strong><p>鎌倉・江の島。花粉は候補の中でいちばん少ない予想（関東は例年の50〜70%）。<span class="ume">花粉を一番に考えるなら、こちらが逆転する。</span></p></div>
+  </div>
+  <div class="cond">
+    <h3>家族で決まったこと</h3>
+    <dl>
+      <dt>メンバー</dt><dd>母、れな、やすこ、琉輝の4人</dd>
+      <dt>出発</dt><dd>山口県 下関</dd>
+      <dt>日程</dt><dd>1泊2日（2027年3月上旬）</dd>
+      <dt>進め方</dt><dd>細かい予定は組まない</dd>
+      <dt>好み</dt><dd>みんな自然がある場所が好き</dd>
+      <dt>除外</dt><dd>九州（何度も行っているため）</dd>
+    </dl>
+  </div>
+</div></section>
+
+<section class="band" id="cards" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap">
+  <h2>候補を1つずつ見る</h2>
+  <p class="lead">写真と、現地で行けるところは候補ごとのページにまとめています。</p>
+  <div class="cards" id="cardlist"></div>
+</div></section>
+
+<section class="band" id="jiku"><div class="wrap">
+  <h2>何を見て決めるか</h2>
+  <p class="lead">やすこにとって最後の遠出になるかもしれない旅。だから、移動のラクさをいちばん重く見る。</p>
+  <div class="axes">
+    <div class="axis"><h3><span>1</span>移動時間</h3><p>1泊2日で片道5時間だと、観光できるのは実質1日。やすこの体力にいちばん影響する。</p></div>
+    <div class="axis"><h3><span>2</span>花粉</h3><p>3月上旬はスギ花粉がいちばん多い時期。琉輝は前に、春の京都で花粉にひどくやられている。</p></div>
+    <div class="axis"><h3><span>3</span>予定なしで回れるか</h3><p>町が小さく、着いてから決めても困らない場所が向いている。</p></div>
+    <div class="axis"><h3><span>4</span>自然</h3><p>山・川・海が近くにあるか。</p></div>
+  </div>
+  <div class="pollen">
+    <div>
+      <h3>2027年春の花粉は、西が多く東が少ない</h3>
+      <p class="lead">京都・兵庫・四国は「九州〜東海」側に入る。神奈川だけが例年より少ない側。</p>
+      <p class="src">出典：日本気象協会「2027年春の花粉飛散予測」、ウェザーニュース「2027年春の花粉飛散予想」</p>
+    </div>
+    <div>
+      <div class="pbar"><div>関東<br><small>神奈川</small></div><div class="track"><i class="base" style="left:66.7%"></i><i class="rng" style="left:33.3%;width:13.3%;background:var(--asagi)"><span>50〜70%</span></i></div></div>
+      <div class="pbar"><div>九州〜東海<br><small>京都・兵庫・四国</small></div><div class="track"><i class="base" style="left:66.7%"></i><i class="rng" style="left:73.3%;width:13.3%;background:var(--ume)"><span>110〜130%</span></i></div></div>
+      <div class="scale"><span></span><div><span style="left:0">0%</span><span style="left:66.7%">例年＝100%</span><span style="left:100%">150%</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="idou" style="background:var(--wash)"><div class="wrap">
+  <h2>下関から片道どれくらいかかるか</h2>
+  <p class="lead">京都と有馬が約3時間でいちばん近い。城崎と神奈川は4.5〜5.5時間かかる。</p>
+  <div class="bars" id="bars"></div>
+  <div class="ticks"><span></span><div><span>0</span><span>2時間</span><span>4時間</span><span>6時間</span></div><span></span></div>
+  <p class="note">神奈川は横浜中華街までの時間。鎌倉・江の島まではさらに約1時間。斜線は「4〜4.5時間」の幅。</p>
+
+  <div class="cmp">
+    <h3>神奈川へは新幹線と飛行機、どちらがいいか</h3>
+    <div class="scroll"><table>
+      <thead><tr><th></th><th>新幹線</th><th>飛行機</th></tr></thead>
+      <tbody>
+        <tr><th>下関から乗る場所まで</th><td>小倉まで約15分</td><td>小倉まで約15分＋空港バス約33〜50分</td></tr>
+        <tr><th>待ち・手続き</th><td>約15分</td><td>出発の1時間前には空港へ</td></tr>
+        <tr><th>乗っている時間</th><td>小倉→新横浜 約4時間20分</td><td>北九州→羽田 約1時間30〜40分</td></tr>
+        <tr><th>降りてから中華街まで</th><td>約30分</td><td>京急で約50分</td></tr>
+      </tbody>
+      <tfoot><tr><th>合計</th><td class="nw">約5.5時間</td><td class="nw">約4.5時間</td></tr></tfoot>
+    </table></div>
+    <p class="hint">飛行機のほうが1時間早いが、乗り換えが少ない新幹線のほうが、やすこにはラクなこともある。</p>
+  </div>
+</div></section>
+
+<section class="band" id="konzatsu"><div class="wrap">
+  <h2>3月上旬、どれくらい混むか</h2>
+  <p class="lead">いちばん混むのは京都・嵐山、次に鎌倉。どこも土日は混むので、行けるなら平日がラク。</p>
+  <div class="cwtable" id="cwtable"></div>
+  <p class="note">5段階は公開データと各地の傾向からの見立て。出典：<span id="cwsrc"></span></p>
+</div></section>
+<section class="band" id="yosan" style="background:var(--wash)"><div class="wrap">
+  <h2>予算30万円で、宿にいくら使えるか</h2>
+  <p class="lead">4人の往復交通費を引いた残りが宿代。遠い城崎と神奈川は、宿に回せるお金が少なくなる。</p>
+  <div class="bgbars" id="bgbars"></div>
+  <div class="bglegend"><span><i class="lg t"></i>交通費（4人往復）</span><span><i class="lg e"></i>現地のお金（昼ごはん・入場料など 約3万円）</span><span><i class="lg s"></i>宿に使える</span></div>
+  <p class="note">交通費はJRの通常料金（指定席・大人4人）の概算で、下関→小倉の分も含む。往復割引や早割、神奈川なら飛行機の早割で安くなることがある。</p>
+</div></section>
+<section class="band" id="hikaku"><div class="wrap">
+  <h2>5つの候補を並べると</h2>
+  <p class="lead">移動がラクなのは京都と有馬。花粉で有利なのは神奈川だけ。予定なしで回りやすいのは城崎と京都。</p>
+  <div class="scroll" style="margin-top:24px"><table class="stack">
+    <thead><tr><th>候補</th><th>片道</th><th>自然</th><th>予定なしで</th><th>花粉</th><th>やすこの負担</th></tr></thead>
+    <tbody id="cmp"></tbody>
+  </table></div>
+  <p class="note">◎○△は資料作成時の見立て。「予定なしで」の神奈川・有馬・道後と「やすこの負担」は、上の情報からの判断です。</p>
+</div></section>
+
+<section class="band how" id="kimekata"><div class="wrap">
+  <h2>何を一番にするかで、行き先が決まる</h2>
+  <div class="list">
+    <div class="item main"><p>温泉・自然・予定なしを一番にするなら</p><strong>城崎温泉</strong><p>外湯めぐりと柳並木。移動の長さは、行きを早めに出て2日目をゆっくりにすれば和らぐ。</p></div>
+    <div class="item"><p>花粉を一番にするなら</p><strong>神奈川</strong><p>鎌倉・江の島に泊まり、中華街は行きか帰りに寄る。関東は例年の50〜70%の予想。</p></div>
+    <div class="item"><p>やすこの体力を一番にするなら</p><strong>有馬温泉</strong><p>片道約3時間でいちばん近い温泉地。ただし花粉は多い側で、温泉街は坂が多い。</p></div>
+  </div>
+</div></section>
+</div>
+
+<main id="places"></main>
+
+<div class="view" data-view="kimeru">
+<section class="band"><div class="wrap">
+  <h2>決めること</h2>
+  <p class="lead">上から順に決めていくと進めやすい。家族に見せるNotionには載せていない、自分用のメモ。</p>
+  <div class="todo">
+    <div class="col must"><h3>決めないといけないこと</h3><ol>
+      <li><b>行き先</b><span>本命の城崎温泉か、対抗の神奈川か。花粉を一番にするなら神奈川が逆転する</span></li>
+      <li><b>日付</b><span>3月上旬のどの2日にするか。城崎で松葉ガニを食べるなら、漁期が終わる3月20日より前なので3月上旬ならOK</span></li>
+      <li><b>宿</b><span>城崎ならカニのプランは人気なので早めに予約。神奈川なら鎌倉・江の島に泊まるか、横浜に泊まるか</span></li>
+      <li><b>行き方</b><span>神奈川なら新幹線（約5.5時間）か飛行機（約4.5時間）か。乗り換えが少ない新幹線のほうが、やすこにはラクなこともある</span></li>
+      <li><b>切符・飛行機の手配</b><span>行き先と日付が決まったら取る</span></li>
+    </ol></div>
+    <div class="col"><h3>決まったこと</h3><dl>
+      <dt>メンバー</dt><dd>母、れな、やすこ、琉輝の4人</dd>
+      <dt>出発</dt><dd>山口県 下関</dd>
+      <dt>日程</dt><dd>1泊2日</dd>
+      <dt>時期</dt><dd>2027年3月上旬</dd>
+      <dt>進め方</dt><dd>細かい予定は組まない</dd>
+      <dt>好み</dt><dd>みんな自然がある場所が好き</dd>
+      <dt>除外</dt><dd>九州</dd>
+    </dl>
+    <h3 style="margin-top:28px">決めなくてもいいこと</h3><ul>
+      <li>現地でどこに行くか。候補は各ページの「行けるところ」にある</li>
+      <li>宿の夕食以外の食事</li>
+    </ul></div>
+  </div>
+</div></section>
+</div>
+
+<footer class="band"><div class="wrap">
+  <p>写真はすべて Wikimedia Commons より（敬称略）。</p>
+  <ul id="credits"></ul>
+</div></footer>
+
+<script>
+{
+const P=[
+ {id:'kinosaki',name:'城崎温泉',pref:'兵庫県豊岡市',tags:[['おすすめ1位','rank one'],['琉輝の希望','']],
+  m:['kinosaki.jpg','夜の大谿川と柳並木'],s:['kinosaki-sotoyu.jpg','外湯のひとつ「まんだら湯」'],
+  f:[['片道','約5時間','小倉→新大阪 新幹線 約2時間10分 → 特急こうのとり 約2時間40分'],
+     ['自然','山と川に囲まれた温泉街。ロープウェイで山の上に上がると、町並みと遠くの海が見える。'],
+     ['予定なしで','7つの外湯と柳並木が歩ける範囲にまとまっている。浴衣で外湯めぐりをするだけで1日が埋まる。'],
+     ['3月上旬','松葉ガニの漁期は3月20日まで、まだ間に合う。雪景色はあまり期待できない。'],
+     ['気をつける','移動が長い。カニのプランは人気なので、宿は早めに予約する。',1]],
+  x:'アニメ「小林さんちのメイドラゴン」の温泉回（OVA 14話）の舞台。'},
+ {id:'kanagawa',name:'神奈川',pref:'鎌倉・江の島・横浜中華街',tags:[['おすすめ2位','rank'],['母・れなの希望','']],
+  m:['enoshima.jpg','片瀬西浜から見る江の島'],s:['kamakura-ume.jpg','鎌倉・瑞泉寺の梅'],
+  f:[['片道','約4.5〜5.5時間','飛行機 約4.5時間、新幹線 約5.5時間（横浜中華街まで）。鎌倉・江の島ならさらに約1時間'],
+     ['自然','鎌倉は山とお寺、江の島は海。横浜は街なか。自然を優先するなら鎌倉・江の島に泊まり、中華街は行きか帰りに寄る。'],
+     ['予定なしで','鎌倉と江の島は江ノ電でつながっていて、乗りながら降りる駅を決められる。見どころは広く散らばっている。',0,1],
+     ['3月上旬','鎌倉の梅。花粉は候補の中でいちばん有利（関東は例年の50〜70%）。'],
+     ['気をつける','移動が長く、観光できるのは実質1日。',1]]},
+ {id:'kyoto',name:'京都',pref:'嵐山',tags:[['おすすめ3位','rank'],['母・れなの希望','']],
+  m:['arashiyama.jpg','渡月橋と嵐山'],s:['katsuragawa.jpg','渡月橋から見る桂川'],
+  f:[['片道','約3時間','小倉→京都 のぞみ 約2時間20分'],
+     ['自然','嵐山なら山と川がそろう。'],
+     ['予定なしで','いちばん向いている。エリアを1つに絞れば、どこからでもタクシーで宿に戻れる。'],
+     ['3月上旬','梅と、冬の特別公開（例年1〜3月）。'],
+     ['気をつける','琉輝は春の京都の花粉でひどい目にあっている。3月上旬はまさにその時期。',1]]},
+ {id:'arima',name:'有馬温泉',pref:'兵庫県神戸市',tags:[['その他おすすめ','rank'],['やすこの体力を優先するなら','']],
+  m:['arima-ropeway.jpg','六甲有馬ロープウェー'],s:['arima-town.jpg','有馬川沿いの温泉街'],
+  f:[['片道','約3時間','小倉→新神戸 約1時間50分 → タクシーかバスで約30分'],
+     ['自然','六甲山のふもと。ロープウェイで六甲山にも上がれる。'],
+     ['予定なしで','温泉街は小さく、金の湯・銀の湯など歩いて回れる範囲にまとまっている。',0,1],
+     ['3月上旬','茶色い「金泉」と透明な「銀泉」の入り比べ。六甲山の上は街なかより寒い。',0,1],
+     ['気をつける','温泉街は坂が多い。花粉は多い側の予想。',1]]},
+ {id:'dogo',name:'道後温泉',pref:'愛媛県松山市',tags:[['その他おすすめ（次点）','rank'],['平らで歩きやすい','']],
+  m:['dogo.jpg','夜の道後温泉本館'],s:['dogo-front.jpg','道後温泉本館の正面'],
+  f:[['片道','約4〜4.5時間','小倉→岡山 新幹線 → 特急しおかぜ → 路面電車'],
+     ['自然','控えめ。見どころは道後温泉本館の建物。'],
+     ['予定なしで','平らな商店街が歩きやすい。本館と商店街が近くにまとまっている。'],
+     ['3月上旬','道後温泉本館での入浴と、商店街の散策。',0,1],
+     ['気をつける','四国は花粉が例年より多い予想。',1]]}
+];
+const C=[
+ ['城崎温泉','約5時間',['◎','山・川、遠くに海'],['◎','外湯が歩ける範囲'],['△','多い予想'],['△','移動が長い']],
+ ['神奈川','約4.5〜5.5時間＋鎌倉へ約1時間',['○','山と海（鎌倉・江の島）'],['○','江ノ電で決められる'],['◎','例年の50〜70%'],['△','移動がいちばん長い']],
+ ['京都','約3時間',['○','嵐山なら山と川'],['◎','いちばん向いている'],['△','多い予想、前にやられた'],['◎','近い']],
+ ['有馬温泉','約3時間',['○','六甲山のふもと'],['○','小さな温泉街'],['△','多い予想'],['○','近いが坂が多い']],
+ ['道後温泉','約4〜4.5時間',['△','控えめ'],['○','平らな商店街'],['△','多い予想'],['○','平らで歩きやすい']]
+];
+const T=[['京都','3','3'],['有馬温泉','3','3'],['道後温泉','4','4.5'],['城崎温泉','5','5',1],['神奈川（飛行機）','4.5','4.5'],['神奈川（新幹線）','5.5','5.5']];
+const CR=[
+ ['kinosaki.jpg','城崎温泉の柳並木','663highland','CC BY 2.5','161029_Kinosaki_Onsen_Toyooka_Hyogo_pref_Japan02s.jpg'],
+ ['kinosaki-sotoyu.jpg','城崎温泉 まんだら湯','hashi photo','CC BY 3.0','Kinosaki-Onsen_Mandarayu001.jpg'],
+ ['enoshima.jpg','片瀬西浜と江の島','Syced','CC0','Sunny_December_2023,_Katase_Nishihama_beach,_seen_from_Enoshima_Aquarium.jpg'],
+ ['kamakura-ume.jpg','瑞泉寺の梅','Guilhem Vellut','CC BY 2.0','Plum_trees_in_blossom_@_Zuisenji_Temple_@_Kamakura_(12697860013).jpg'],
+ ['arashiyama.jpg','渡月橋と嵐山','Rakuten0708','CC BY-SA 4.0','Arashiyama_Togetsukyo_Kyoto.jpg'],
+ ['katsuragawa.jpg','渡月橋から見る桂川','DimiTalen','CC0','View_of_the_Katsura_River_and_the_Arashiyama_mountains_from_Togetsukyo_Bridge,_Kyoto,_2016.jpg'],
+ ['arima-ropeway.jpg','六甲有馬ロープウェー','663highland','CC BY 2.5','170811_Rokko-Arima_Ropeway_Kobe_Japan03s3.jpg'],
+ ['arima-town.jpg','有馬川と温泉街','Wpcpey','CC BY-SA 4.0','Arima_Onsen_River_2013.jpg'],
+ ['dogo.jpg','夜の道後温泉本館','Japanexperterna.se','CC BY-SA 3.0','Dogo_onsen_honkan_long_exposure.jpg'],
+ ['dogo-front.jpg','道後温泉本館の正面','z tanuki','CC BY 3.0','Dogo_Onsen_Honkan_(Main_building),_道後温泉_本館_-_panoramio_(1).jpg']
+];
+const credit=f=>{const c=CR.find(r=>r[0]===f);return c?`${c[2]}, ${c[3]}`:''};
+const S={
+ kinosaki:['城崎・豊岡で行けるところ','温泉街から',[
+  ['7つの外湯めぐり','さとの湯・地蔵湯・柳湯・一の湯・御所の湯・まんだら湯・鴻の湯。泊まると外湯めぐり券がもらえる宿が多い','歩いて回れる'],
+  ['城崎温泉ロープウェイ・温泉寺','山の上の展望台から、温泉街と遠くの日本海が見える。途中の駅に温泉寺','歩いてすぐ'],
+  ['城崎文芸館','志賀直哉「城の崎にて」など、城崎ゆかりの文学の展示','歩いてすぐ'],
+  ['城崎マリンワールド','日本海に面した水族館。海の景色も見られる','車・バスで約10分'],
+  ['玄武洞公園','六角形の柱のような岩が並ぶ、国の天然記念物','車で約15分'],
+  ['コウノトリの郷公園','国の特別天然記念物のコウノトリが見られる','車で約30分'],
+  ['出石城下町','小さな城下町。小皿に分けて出す「出石皿そば」と、時計台の辰鼓楼','車で約40分']],
+  '温泉街の中は歩いて回れる。マリンワールドより先は、車かタクシー、バスで。'],
+ kanagawa:['鎌倉・江の島で行けるところ','行き方',[
+  ['鶴岡八幡宮','鎌倉のシンボルの神社。参道の段葛は平らで歩きやすい。本宮は石段の上','鎌倉駅から歩いて約10分'],
+  ['小町通り','鎌倉駅前から続く商店街。食べ歩きやお土産','鎌倉駅すぐ'],
+  ['報国寺','竹の庭が有名なお寺。竹林を見ながら抹茶が飲める','鎌倉駅からバス・タクシーで約10分'],
+  ['鎌倉大仏（高徳院）','屋外に座る大きな大仏。境内は平ら','江ノ電 長谷駅から歩いて約7分'],
+  ['長谷寺','高台から鎌倉の海が見えるお寺。階段が多い','江ノ電 長谷駅から歩いて約5分'],
+  ['七里ヶ浜・稲村ヶ崎','江ノ電の窓から海が続く区間。晴れた日は富士山も見える','江ノ電で途中下車'],
+  ['江の島','江島神社と展望灯台のシーキャンドル。坂と階段が多いので、有料のエスカレーター「エスカー」が便利','江ノ電 江ノ島駅から歩いて約15分']],
+  '横浜中華街は、行きか帰りに寄るなら。'],
+ kyoto:['嵐山・嵯峨野で行けるところ','嵐山の中心から',[
+  ['渡月橋','桂川にかかる嵐山のシンボル。まわりは平ら','中心'],
+  ['天龍寺','世界遺産のお寺。嵐山を借景にした庭園','歩いて約5分'],
+  ['竹林の小径','背の高い竹に囲まれた散歩道','天龍寺の北側からすぐ'],
+  ['野宮神社','竹林の中にある小さな神社。黒木の鳥居','竹林の小径の途中'],
+  ['常寂光寺','小倉山の中腹にあるお寺。石段がある','歩いて約15分'],
+  ['大覚寺・大沢池','広い池のまわりを歩けるお寺','車・タクシーで約10分'],
+  ['嵐電 嵐山駅の足湯','駅のホームにある足湯。歩き疲れたときに','渡月橋から歩いて約5分']],''],
+ arima:['有馬・六甲・神戸で行けるところ','温泉街から',[
+  ['金の湯・銀の湯','日帰りで入れる外湯。金の湯の前には無料の足湯もある','歩いてすぐ'],
+  ['湯本坂','古い町並みが残る坂道。名物の炭酸せんべいのお店など','歩いてすぐ'],
+  ['太閤の湯殿館','豊臣秀吉がつくらせた湯殿の跡を見られる資料館','歩いて約5分'],
+  ['炭酸泉源公園','炭酸を含む水が湧き出している源泉','歩いて約10分（坂あり）'],
+  ['六甲有馬ロープウェー','有馬温泉駅から六甲山頂まで、座ったまま山の景色を見られる','歩いて約10分'],
+  ['六甲ガーデンテラス','六甲山の上の展望スポット。神戸の街と海を見下ろせる','ロープウェーとバスで'],
+  ['神戸の街（南京町・メリケンパーク）','帰りに寄るなら。中華街の南京町と、海沿いの公園','三宮まで車で約30分']],''],
+ dogo:['道後・松山で行けるところ','道後温泉から',[
+  ['道後温泉本館','国の重要文化財の木造の湯。入浴もできる','中心'],
+  ['道後温泉別館 飛鳥乃湯泉','飛鳥時代の建築をイメージした新しい外湯','歩いて約3分'],
+  ['道後ハイカラ通り','本館と駅を結ぶ屋根つきの商店街。駅前には坊っちゃんカラクリ時計','歩いてすぐ'],
+  ['道後公園（湯築城跡）','城跡を整備した平らな公園','歩いて約5分'],
+  ['石手寺','四国八十八ヶ所の第51番札所','歩いて約20分、車で約5分'],
+  ['松山城','山の上に建つお城。ロープウェイかリフトで上がれる','路面電車で約10分'],
+  ['坊っちゃん列車','昔の汽車を再現した路面電車。運行日は事前に確認','道後温泉駅から']],'']
+};
+const SP={"kinosaki": [["kinosaki-1.jpg", "撮影者不明", "CC BY-SA 3.0", "Kinosaki hotspring ichinoyu.jpg"], ["kinosaki-2.jpg", "663highland", "CC BY-SA 4.0", "241230 Kinosaki Ropeway Toyooka Hyogo pref Japan01s3.jpg"], ["kinosaki-3.jpg", "663highland", "CC BY-SA 4.0", "Kinosaki bungei01 2816.jpg"], ["kinosaki-4.jpg", "Hashi photo", "CC BY 3.0", "Kinosaki Marine World001.jpg"], ["kinosaki-5.jpg", "Hashi photo", "CC BY-SA 3.0", "Genbudo Park in Toyooka Hyogo.JPG"], ["kinosaki-6.jpg", "hashi photo", "CC BY 3.0", "KounotorinoSato Park Entrance001.jpg"], ["kinosaki-7.jpg", "663highland", "CC BY 2.5", "Izushi Toyooka01n4592.jpg"]], "kanagawa": [["kanagawa-1.jpg", "ulysses_powers", "CC BY-SA 2.0", "TsurugaokaHachimangu by ulysses powers in Kamakura.jpg"], ["kanagawa-2.jpg", "Σ64", "CC BY 4.0", "Komachi Street, Kanagawa 02.jpg"], ["kanagawa-3.jpg", "Urashimataro", "Public domain", "Hokokuji Bamboo Forest Kamakura.jpg"], ["kanagawa-4.jpg", "663highland", "CC BY-SA 4.0", "230128 Kamakura Daibutsu Japan01s3.jpg"], ["kanagawa-5.jpg", "Junichi", "CC BY-SA 3.0", "Kamakura Hasedera Kannondou.jpg"], ["kanagawa-6.jpg", "663highland", "CC BY-SA 4.0", "230128 At Shichirigahama Kamakura Kanagawa pref Japan02s3.jpg"], ["kanagawa-7.jpg", "Quercus acuta", "CC BY-SA 4.0", "Enoshima view from Kugenuma beach.jpg"]], "kyoto": [["kyoto-1.jpg", "Blue Lotus", "CC BY 2.0", "Togetsukyo in Kyoto Arashiyama.jpg"], ["kyoto-2.jpg", "osakaosaka", "CC BY-SA 3.0", "Tenryuji Kyoto.jpg"], ["kyoto-3.jpg", "Naokijp", "CC BY-SA 4.0", "2021 Sagano Bamboo forest in Arashiyama, Kyoto, Japan.jpg"], ["kyoto-4.jpg", "nnh", "Public domain", "Nonomiya-jinja torii.jpeg"], ["kyoto-5.jpg", "663highland", "CC BY 2.5", "Jojakkoji01s3200.jpg"], ["kyoto-6.jpg", "PlusMinus", "CC BY-SA 3.0", "Daigakuji.jpg"], ["kyoto-7.jpg", "Sashimiteishoku", "CC0", "Arashiyama Onsen Station Footbath 202605.jpg"]], "arima": [["arima-1.jpg", "Wpcpey", "CC BY-SA 4.0", "Kin-no-yu Arima Onsen 2013.jpg"], ["arima-2.jpg", "663highland", "CC BY 2.5", "Arima Onsen Yumotozaka01s3200.jpg"], ["arima-3.jpg", "663highland", "CC BY 2.5", "Taiko-no-yudonokan01s3872.jpg"], ["arima-4.jpg", "663highland", "CC BY 2.5", "Tansan-sengen of Arima Onsen01n.jpg"], ["arima-5.jpg", "663highland", "CC BY 2.5", "170811 Rokko-Arima Ropeway Kobe Japan00n.jpg"], ["arima-6.jpg", "663highland", "CC BY 2.5", "Rokko garden terrace03s3200.jpg"], ["arima-7.jpg", "Laitr Keiows", "CC BY-SA 3.0", "Kobe Nankinmachi (chinatown) entrance.jpg"]], "dogo": [["dogo-1.jpg", "Arnaud Malon", "CC BY 2.0", "Dōgo Onsen.jpg"], ["dogo-2.jpg", "Drivephotographer", "CC0", "Asuka-no yu.jpg"], ["dogo-3.jpg", "Asturio Cantabrio", "CC BY-SA 4.0", "Dogo Shopping Street 2021-08 ac (6).jpg"], ["dogo-4.jpg", "Reggaeman", "CC BY-SA 3.0", "Yuzukijo 11.JPG"], ["dogo-5.jpg", "Dokudami", "CC BY-SA 4.0", "Isiteji20220325 1.jpg"], ["dogo-6.jpg", "Yamaguchi Yoshiaki", "CC BY-SA 2.0", "松山城天守 (2372904566).jpg"], ["dogo-7.jpg", "Kone", "CC BY-SA 3.0", "BotchanTrainNo.1.jpg"]]};
+const LK={"kinosaki": [["https://kinosaki-spa.gr.jp/about/spa/", "城崎温泉観光協会"], ["https://kinosaki-ropeway.jp/", "城崎温泉ロープウェイ"], ["https://kinosaki-spa.gr.jp/facility/kinobun/", "城崎温泉観光協会"], ["https://marineworld.hiyoriyama.co.jp/", "城崎マリンワールド"], ["https://kinosaki-spa.gr.jp/facility/genbudou/", "城崎温泉観光協会"], ["http://www.stork.u-hyogo.ac.jp/", "コウノトリの郷公園"], ["https://www.izushi.co.jp/", "出石観光協会"]], "kanagawa": [["https://www.hachimangu.or.jp/", "鶴岡八幡宮"], ["https://www.trip-kamakura.com/", "鎌倉市観光協会"], ["https://houkokuji.or.jp/", "報国寺"], ["https://www.kotoku-in.jp/", "高徳院"], ["https://www.hasedera.jp/", "長谷寺"], ["https://www.enoden.co.jp/tourism/", "江ノ電"], ["https://www.fujisawa-kanko.jp/spot/enoshima/", "藤沢市観光"]], "kyoto": [["https://www.arashiyamahoshokai.com/", "嵐山保勝会"], ["https://www.tenryuji.com/", "天龍寺"], ["https://ja.kyoto.travel/tourism/single01.php?category_id=8&tourism_id=2683", "京都観光Navi"], ["https://nonomiya.com/", "野宮神社"], ["https://jojakko-ji.or.jp/", "常寂光寺"], ["https://www.daikakuji.or.jp/", "大覚寺"], ["https://www.keifuku.co.jp/", "京福電鉄（嵐電）"]], "arima": [["https://www.arima-onsen.com/pickup/54/3529/", "有馬温泉観光協会"], ["https://www.arima-onsen.com/about/", "有馬温泉観光協会"], ["https://www.arima-onsen.com/about/", "有馬温泉観光協会"], ["https://www.arima-onsen.com/about/", "有馬温泉観光協会"], ["https://www.arima-onsen.com/pickup/17/1634/", "有馬温泉観光協会"], ["https://www.rokkosan.com/gt/", "六甲ガーデンテラス"], ["https://www.nankinmachi.or.jp/", "南京町"]], "dogo": [["https://dogo.jp/onsen/honkan", "道後温泉 公式"], ["https://dogo.jp/onsen/asuka", "道後温泉 公式"], ["https://www.dogo.or.jp/buy/", "道後温泉エリアガイド"], ["https://dogokouen.jp/", "道後公園"], ["https://88shikokuhenro.jp/51ishiteji/", "四国八十八ヶ所霊場会"], ["https://www.matsuyamajo.jp/", "松山城"], ["https://www.iyotetsu.co.jp/botchan/", "伊予鉄"]]};
+const CW={"kyoto": [4, 5, "嵐山は外国人観光客が多く、一年中混む。京都市のホテル稼働率は3月で約8割（2025年）。", "竹林の小径は朝早くがすいている"], "kanagawa": [3, 5, "国の資料でも3〜6月は観光客が集中する時期。休日の昼の鎌倉駅まわりと長谷がとくに混む。", "江ノ電は土日に駅で並ぶことがある。行くなら平日"], "kinosaki": [2, 4, "松葉ガニの最終盤。3月の外湯「さとの湯」の利用は平日平均737人、土日平均936人（2023年度）。", "外湯の混み具合は観光協会のサイトでいま見られる"], "arima": [2, 4, "春はゴールデンウィーク以外は落ち着いている。神戸・大阪から近く、土日は日帰り客が増える。", "金の湯は土日の昼に行列ができやすい"], "dogo": [2, 3, "月ごとの人数は公表されていない。平日は落ち着いていて、本館は土日の夕方に混みやすい。", "本館は朝いちばんか夜が入りやすい"]};
+const CWSRC=[["京都市観光協会 データ月報（2025年3月）", "https://www.kyokanko.or.jp/wp/wp-content/uploads/KTA_monthly_report_202503_us7WwqeGDpF5.pdf"], ["国土交通省 関東運輸局の資料（鎌倉）", "https://www.mlit.go.jp/kankocho/content/001878826.pdf"], ["豊岡市の資料（さとの湯 入館者数）", "https://www.city.toyooka.lg.jp/_res/projects/default_project/_page_/001/037/859/04.pdf"], ["城崎温泉観光協会 外湯の混雑状況", "https://kinosaki-spa.gr.jp/congestion/"]];
+const BG={"kyoto": [12.8, 14.2, 35000, "小倉→京都 のぞみ"], "arima": [13.0, 14.0, 35000, "小倉→新神戸 のぞみ＋タクシー"], "dogo": [14.6, 12.4, 31000, "小倉→岡山 新幹線＋特急しおかぜ"], "kinosaki": [17.0, 10.0, 25000, "小倉→新大阪 のぞみ＋特急こうのとり"], "kanagawa": [18.8, 8.2, 20500, "小倉→新横浜 のぞみ＋JRで鎌倉へ"]};
+const INN={"kinosaki": [["城崎温泉 かに庵", "かに料理が自慢の小さな宿。焼きがに付きのプランあり", 20900, "2食付", "https://www.jalan.net/yad369693/plan/", "じゃらん"], ["川口屋城崎リバーサイドホテル", "大谿川沿い、駅から近い。展望貸切露天風呂", 30800, "2食付", "https://www.kawaguchiya.co.jp/", "公式"], ["かがり火の宿 大西屋水翔苑", "大きめの館。かに4品＋外湯めぐり券の「かにかにプラン」。駅から送迎バス", 34200, "2食付・かにプラン", "https://www.jalan.net/yad327222/plan/", "じゃらん"]], "kanagawa": [["鎌倉プリンスホテル", "七里ヶ浜の高台。全室から海が見える", 20443, "夕・朝食付", "https://www.princehotels.co.jp/kamakura/", "公式"], ["岩本楼本館", "江の島の中にある老舗の宿。島の観光に便利", 16720, "食事は要確認", "https://www.iwamotoro.co.jp/", "公式"]], "kyoto": [["京都嵐山 花のいえ", "嵐山の静かな宿。朝食付きプランが中心で、夕食は外で", 12644, "朝食付", "https://www.jalan.net/yad333905/", "じゃらん"], ["渡月亭", "渡月橋のそばの老舗旅館。月替わりの京会席", 48950, "2食付", "https://www.togetsutei.co.jp/", "公式"]], "arima": [["有馬温泉 角の坊", "温泉街の中にある宿。和室10畳", 22000, "朝夕食付", "https://www.jalan.net/yad335884/plan/", "じゃらん"], ["兵衛向陽閣", "有馬で最大級の老舗。金泉・銀泉どちらも入れる", 35200, "要確認", "https://www.hyoe.co.jp/", "公式"], ["陶泉 御所坊", "800年続く有馬いちばんの老舗。神戸ビーフ付き会席", 48500, "2食付", "https://reserve.489ban.net/client/goshoboh/0/detail/768734", "公式予約"]], "dogo": [["道後プリンスホテル", "道後温泉駅から送迎あり。レストランか料亭で夕食", 19090, "2食付", "https://www.dogoprince.co.jp/", "公式"], ["道後温泉 ふなや", "夏目漱石も泊まった道後一の老舗。庭園が見事", 26400, "要確認", "https://www.dogo-funaya.co.jp/", "公式"]]};
+
+const yen=n=>n.toLocaleString('ja-JP');
+const dots=(n,lab)=>`<div class="cwrow"><span class="cwl">${lab}</span><span class="dots" role="img" aria-label="${lab}の混み具合 5段階中${n}">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span><b class="cwv">${['','すいている','ふつう','やや混む','混む','とても混む'][n]}</b></div>`;
+const innCard=(q,id)=>{const lim=BG[id][2],diff=(q[2]-lim)*4,ok=diff<=10000;return `<li class="inn ${ok?'ok':'over'}"><div class="ih"><b>${q[0]}</b><span class="badge">${q[2]<=lim?'予算内':ok?'ほぼ予算内':'予算オーバー'}</span></div><p>${q[1]}</p><div class="ip"><span class="pp">1人 ${yen(q[2])}円〜</span><small>${q[3]}</small></div>${ok?'':`<small class="dif">4人で約${Math.round(diff/10000*10)/10}万円オーバー</small>`}<a class="ext" href="${q[4]}" target="_blank" rel="noopener">${q[5]}で見る</a></li>`};
+const AX=['自然','予定なしで','花粉','やすこの負担'],AXS=['自然','予定なし','花粉','負担'];
+const row=n=>C.find(r=>r[0]===n);
+const mkc=m=>m==='△'?'b':'g';
+document.getElementById('places').innerHTML=P.map((p,i)=>{const r=row(p.name),sp=S[p.id],pv=P[i-1],nx=P[i+1];return `
+<div class="view" data-view="${p.id}">
+<section class="band place"><div class="wrap">
+ <div class="top">
+  <div>
+   <div class="photos">
+    <figure class="m"><img src="img/${p.m[0]}" alt="${p.m[1]}"></figure>
+    <div class="s"><figure><img src="img/${p.s[0]}" alt="${p.s[1]}" loading="lazy"></figure>
+     <figcaption>写真：${p.m[1]}（${credit(p.m[0])}）、${p.s[1]}（${credit(p.s[0])}）</figcaption></div>
+   </div>
+   <div class="tags">${p.tags.map(t=>`<span class="tag ${t[1]}">${t[0]}</span>`).join('')}</div>
+  </div>
+  <div class="name-col"><h2>${p.name}</h2><span class="pref">${p.pref}</span></div>
+ </div>
+ <div class="score" aria-label="4つの軸での見立て">
+  <div class="sc t"><span>片道</span><b>${r[1].replace('＋鎌倉へ約1時間','')}</b></div>
+  ${r.slice(2).map((c,k)=>`<div class="sc"><span>${AX[k]}</span><b class="mk ${mkc(c[0])}">${c[0]}</b><small>${c[1]}</small></div>`).join('')}
+ </div>
+ <dl class="facts">${p.f.map(f=>`<div class="fact${f[3]?' warn':''}${f[2]&&f[0]==='片道'?' big':''}"><dt>${f[0]}${f[4]?'<span class="add">補足</span>':''}</dt><dd>${f[0]==='片道'?`<span class="h">${f[1]}</span><small>${f[2]}</small>`:f[1]}</dd></div>`).join('')}</dl>
+ ${p.x?`<p class="extra">${p.x}</p>`:''}
+</div></section>
+<section class="band spots"><div class="wrap">
+ <h2>${sp[0]}</h2>
+ <p class="lead">1日で回れる範囲から${sp[2].length}か所。地図の番号と下の写真の番号は同じ。</p>
+ <div class="mapwrap"><figure class="map"><img src="img/maps/${p.id}.jpg" alt="${sp[0]}の地図。番号は下の一覧と同じ" loading="lazy"></figure><figure class="ken"><img src="img/maps/${p.id}-ken.jpg" alt="${p.pref}の中での位置" loading="lazy"><figcaption><b>県のこのあたり</b>赤い枠が大きい地図の範囲</figcaption></figure></div>
+ <p class="mapnote">位置はおおよそ。地図：国土地理院（地理院タイル）を加工</p>
+ <ol class="spot">${sp[2].map((s,j)=>{const q=SP[p.id][j];return `<li><img src="img/spots/${q[0]}" alt="${s[0]}" loading="lazy"><div class="sb"><b>${s[0]}</b><p>${s[1]}</p><span class="far">${s[2]}</span><a class="ext" href="${LK[p.id][j][0]}" target="_blank" rel="noopener">くわしく見る（${LK[p.id][j][1]}）</a></div></li>`}).join('')}</ol>
+ ${sp[3]?`<p class="note">${sp[3]}</p>`:''}
+</div></section>
+<section class="band stay"><div class="wrap">
+ <h2>3月上旬の混み具合</h2>
+ <div class="cwbox">${dots(CW[p.id][0],'平日')}${dots(CW[p.id][1],'土日')}</div>
+ <p class="cwwhy">${CW[p.id][2]}</p><p class="tip">${CW[p.id][3]}</p>
+ <h2 class="h2b">泊まるところ</h2>
+ <p class="lead">予算30万円から交通費を引くと、宿に使えるのは4人で約${BG[p.id][1]}万円、<b class="em">1人1泊 約${yen(BG[p.id][2])}円まで</b>。</p>
+ <ol class="inns">${INN[p.id].map(q=>innCard(q,p.id)).join('')}</ol>
+ <p class="note">料金は2026年12月に予約サイトに出ていた、2人1室で泊まったときの1人あたりの最安値。4人1室だと下がることが多く、3月の土曜は上がる。日付を入れて確認する。</p>
+ <div class="pn">${pv?`<a href="#${pv.id}">← ${pv.name}</a>`:'<a href="#home">← 比較に戻る</a>'}${nx?`<a href="#${nx.id}">${nx.name} →</a>`:'<a href="#kimeru">決めること →</a>'}</div>
+</div></section>
+</div>`}).join('');
+document.getElementById('cardlist').innerHTML=P.map((p,i)=>{const r=row(p.name);return `<a class="card" href="#${p.id}"><img src="img/${p.m[0]}" alt="" loading="lazy"><span class="cn">${p.name}</span><span class="ct">${p.tags[0][0]}</span><span class="cm">${r.slice(2).map((c,k)=>`<i class="${mkc(c[0])}" title="${AX[k]}">${AXS[k]}<em>${c[0]}</em></i>`).join('')}</span></a>`}).join('');
+const views=[...document.querySelectorAll('.view')],tabs=[...document.querySelectorAll('#tabs a')];
+const show=()=>{let h=location.hash.slice(1);if(!views.some(v=>v.dataset.view===h))h='home';views.forEach(v=>v.classList.toggle('on',v.dataset.view===h));tabs.forEach(a=>a.setAttribute('aria-current',a.dataset.v===h?'page':'false'));window.scrollTo(0,0);const t=tabs.find(a=>a.dataset.v===h);if(t)t.scrollIntoView({block:'nearest',inline:'center'})};
+window.addEventListener('hashchange',show);show();const H=['片道','自然','予定なしで','花粉','やすこの負担'];
+document.getElementById('cmp').innerHTML=C.map(r=>`<tr><th>${r[0]}</th><td data-l="片道">${r[1]}</td>${r.slice(2).map((c,i)=>`<td data-l="${H[i+1]}"${c[0]==='◎'?' class="best"':''}><span><span class="mk ${c[0]==='△'?'b':'g'}">${c[0]}</span>${c[1]}</span></td>`).join('')}</tr>`).join('');
+const MAX=6;
+document.getElementById('bars').innerHTML=T.map(t=>{const a=+t[1],b=+t[2];const lab=a===b?`${a}時間`:`${a}〜${b}時間`;return `<div class="bar${t[3]?' hi':''}"><span class="name">${t[0]}</span><div class="t"><i style="width:${a/MAX*100}%"></i>${b>a?`<i class="r" style="left:${a/MAX*100}%;width:${(b-a)/MAX*100}%"></i>`:''}</div><span class="v">${lab}</span></div>`}).join('');
+const ORD=['kinosaki','kanagawa','kyoto','arima','dogo'];
+document.getElementById('cwtable').innerHTML=ORD.map(id=>{const p=P.find(x=>x.id===id),c=CW[id];return `<a class="cwcard" href="#${id}"><b class="cwn">${p.name}</b>${dots(c[0],'平日')}${dots(c[1],'土日')}<small>${c[3]}</small></a>`}).join('');
+document.getElementById('cwsrc').innerHTML=CWSRC.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join('、');
+document.getElementById('bgbars').innerHTML=Object.entries(BG).map(([id,b])=>{const p=P.find(x=>x.id===id);const tr=b[0],ex=3,st=b[1];return `<a class="bgrow" href="#${id}"><span class="bgn">${p.name}<small>${b[3]}</small></span><span class="bgt"><i class="t" style="width:${tr/30*100}%"><em>${tr}万</em></i><i class="e" style="width:${ex/30*100}%"></i><i class="s" style="width:${st/30*100}%"><em>${st}万</em></i></span><span class="bgv">1人 約${yen(b[2])}円<small>1泊の宿代まで</small></span></a>`}).join('');
+document.getElementById('credits').innerHTML=CR.map(c=>`<li>${c[1]}：${c[2]}（${c[3]}）<a href="https://commons.wikimedia.org/wiki/File:${encodeURI(c[4])}">出典</a></li>`).join('')+P.map(p=>SP[p.id].map((q,j)=>`<li>${S[p.id][2][j][0]}：${q[1]}（${q[2]}）<a href="https://commons.wikimedia.org/wiki/File:${encodeURI(q[3].replace(/ /g,'_'))}">出典</a></li>`).join('')).join('');
+}
+
+// motion: reveal once as items come into view
+(()=>{if(!matchMedia('(prefers-reduced-motion:no-preference)').matches||!('IntersectionObserver' in window))return;
+document.documentElement.classList.add('m');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+const stag=(sel,step,rv)=>document.querySelectorAll(sel).forEach(el=>{const i=[...el.parentNode.children].indexOf(el);el.style.setProperty('--d',Math.min(i,8)*step+'ms');if(rv)el.classList.add('rv');io.observe(el)});
+stag('#cardlist .card',70,1);stag('.spot li',60,1);stag('.sc',90,0);stag('.verdict .grid>*',120,1);stag('.how .list>*',90,1);
+document.querySelectorAll('.bar').forEach((b,i)=>b.style.setProperty('--d',i*110+'ms'));
+document.querySelectorAll('.bars,.pollen,.map,.mapwrap,.bgbars,.cwbox,.cwtable').forEach(el=>io.observe(el));stag('.inns .inn',90,1);stag('.cwtable .cwcard',80,1);document.querySelectorAll('.bgrow').forEach((b,i)=>b.style.setProperty('--d',i*110+'ms'));
+})();
+</script>
+</body>
+</html>
