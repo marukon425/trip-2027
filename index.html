@@ -299,7 +299,7 @@ nav a[aria-current=page]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3p
 <body>
 
 <nav aria-label="ページの切り替え"><div class="row" id="tabs">
-  <a href="#home" data-v="home">比較</a><a href="#kinosaki" data-v="kinosaki">城崎温泉</a><a href="#kanagawa" data-v="kanagawa">神奈川</a><a href="#kyoto" data-v="kyoto">京都</a><a href="#arima" data-v="arima">有馬温泉</a><a href="#dogo" data-v="dogo">道後温泉</a><a href="#kimeru" data-v="kimeru">決めること</a>
+  <a href="#home" data-v="home">比較</a><a href="#kinosaki" data-v="kinosaki">城崎温泉</a><a href="#kanagawa" data-v="kanagawa">神奈川</a><a href="#kyoto" data-v="kyoto">京都</a><a href="#arima" data-v="arima">有馬温泉</a><a href="#dogo" data-v="dogo">道後温泉</a>
 </div></nav>
 
 <div class="view" data-view="home">
@@ -412,35 +412,6 @@ nav a[aria-current=page]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3p
 </div>
 
 <main id="places"></main>
-
-<div class="view" data-view="kimeru">
-<section class="band"><div class="wrap">
-  <h2>決めること</h2>
-  <p class="lead">上から順に決めていくと進めやすい。家族に見せるNotionには載せていない、自分用のメモ。</p>
-  <div class="todo">
-    <div class="col must"><h3>決めないといけないこと</h3><ol>
-      <li><b>行き先</b><span>本命の城崎温泉か、対抗の神奈川か。花粉を一番にするなら神奈川が逆転する</span></li>
-      <li><b>日付</b><span>3月上旬のどの2日にするか。城崎で松葉ガニを食べるなら、漁期が終わる3月20日より前なので3月上旬ならOK</span></li>
-      <li><b>宿</b><span>城崎ならカニのプランは人気なので早めに予約。神奈川なら鎌倉・江の島に泊まるか、横浜に泊まるか</span></li>
-      <li><b>行き方</b><span>神奈川なら新幹線（約5.5時間）か飛行機（約4.5時間）か。乗り換えが少ない新幹線のほうが、やすこにはラクなこともある</span></li>
-      <li><b>切符・飛行機の手配</b><span>行き先と日付が決まったら取る</span></li>
-    </ol></div>
-    <div class="col"><h3>決まったこと</h3><dl>
-      <dt>メンバー</dt><dd>母、れな、やすこ、琉輝の4人</dd>
-      <dt>出発</dt><dd>山口県 下関</dd>
-      <dt>日程</dt><dd>1泊2日</dd>
-      <dt>時期</dt><dd>2027年3月上旬</dd>
-      <dt>進め方</dt><dd>細かい予定は組まない</dd>
-      <dt>好み</dt><dd>みんな自然がある場所が好き</dd>
-      <dt>除外</dt><dd>九州</dd>
-    </dl>
-    <h3 style="margin-top:28px">決めなくてもいいこと</h3><ul>
-      <li>現地でどこに行くか。候補は各ページの「行けるところ」にある</li>
-      <li>宿の夕食以外の食事</li>
-    </ul></div>
-  </div>
-</div></section>
-</div>
 
 <footer class="band"><div class="wrap">
   <p>写真はすべて Wikimedia Commons より（敬称略）。</p>
@@ -602,7 +573,7 @@ document.getElementById('places').innerHTML=P.map((p,i)=>{const r=row(p.name),sp
  <p class="lead">予算30万円から交通費を引くと、宿に使えるのは4人で約${BG[p.id][1]}万円、<b class="em">1人1泊 約${yen(BG[p.id][2])}円まで</b>。</p>
  <ol class="inns">${INN[p.id].map(q=>innCard(q,p.id)).join('')}</ol>
  <p class="note">料金は2026年12月に予約サイトに出ていた、2人1室で泊まったときの1人あたりの最安値。4人1室だと下がることが多く、3月の土曜は上がる。日付を入れて確認する。</p>
- <div class="pn">${pv?`<a href="#${pv.id}">← ${pv.name}</a>`:'<a href="#home">← 比較に戻る</a>'}${nx?`<a href="#${nx.id}">${nx.name} →</a>`:'<a href="#kimeru">決めること →</a>'}</div>
+ <div class="pn">${pv?`<a href="#${pv.id}">← ${pv.name}</a>`:'<a href="#home">← 比較に戻る</a>'}${nx?`<a href="#${nx.id}">${nx.name} →</a>`:'<a href="#home">比較に戻る →</a>'}</div>
 </div></section>
 </div>`}).join('');
 document.getElementById('cardlist').innerHTML=P.map((p,i)=>{const r=row(p.name);return `<a class="card" href="#${p.id}"><img src="img/${p.m[0]}" alt="" loading="lazy"><span class="cn">${p.name}</span><span class="ct">${p.tags[0][0]}</span><span class="cm">${r.slice(2).map((c,k)=>`<i class="${mkc(c[0])}" title="${AX[k]}">${AXS[k]}<em>${c[0]}</em></i>`).join('')}</span></a>`}).join('');
